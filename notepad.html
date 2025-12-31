@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ذكرياتنا ❤️</title>
+  <style>
+    :root{
+      --accent:#e75480;
+      --bg1:#ffdde1;
+      --bg2:#ee9ca7;
+      --card:#ffffff;
+      --text:#333;
+      --radius:16px;
+      --max-width:900px;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Tahoma', system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      justify-content:center;
+      padding:30px 12px;
+    }
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+    }
+    header{
+      text-align:center;
+      padding:36px 18px;
+    }
+    header h1{
+      font-size:28px;
+      margin:0 0 8px 0;
+      line-height:1.2;
+    }
+    header p{margin:0;font-size:16px;}
+    main{
+      background:var(--card);
+      margin:18px auto;
+      padding:24px;
+      border-radius:var(--radius);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+    section{margin-bottom:18px}
+    section h2{color:var(--accent); margin:0 0 10px 0}
+    .gallery{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .gallery img{
+      width:100%;
+      max-width:220px;
+      border-radius:12px;
+      object-fit:cover;
+      display:block;
+      background:#f2f2f2;
+    }
+    .audio-wrap{margin-top:10px}
+    footer{padding:18px 0; text-align:center; font-size:15px}
+    /* Password modal */
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:rgba(0,0,0,0.35);
+      z-index:1000;
+    }
+    .modal{
+      background:var(--card);
+      padding:20px;
+      border-radius:12px;
+      width: min(420px, calc(100% - 32px));
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+      text-align:center;
+    }
+    .modal h3{margin:0 0 12px 0}
+    .modal p{margin:0 0 12px 0}
+    .modal form{display:flex; gap:8px; justify-content:center; align-items:center}
+    .modal input[type="password"]{
+      padding:10px 12px;
+      font-size:16px;
+      border-radius:8px;
+      border:1px solid #ddd;
+      width:60%;
+    }
+    .modal button{
+      padding:10px 12px;
+      font-size:16px;
+      border-radius:8px;
+      border:0;
+      background:var(--accent);
+      color:white;
+      cursor:pointer;
+    }
+    .sr-only{
+      position:absolute!important;
+      height:1px;width:1px;
+      overflow:hidden;clip:rect(1px,1px,1px,1px);
+      white-space:nowrap;border:0;padding:0;margin:-1px;
+    }
+    @media (min-width:720px){
+      header h1{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="site">
+    <header>
+      <h1>كل سنة وانتي قلبي وعمري وروحي وحياتي</h1>
+      <p>الموقع ده معمول مخصوص عشان يجمع ذكرياتنا الحلوة</p>
+    </header>
+
+    <main aria-labelledby="main-title">
+      <section aria-labelledby="main-title">
+        <h2 id="main-title">رسالة لكي 💌</h2>
+        <p>
+          في اليوم اللي زي ده، الدنيا اتنورت أكتر بوجودك.
+          حبيت أجمع هنا شوية من اللي في قلبي، عشان تفضلي فاكرة قد إيه انتي غالية عندي.
+        </p>
+      </section>
+
+      <section aria-labelledby="gallery-title">
+        <h2 id="gallery-title">ذكرياتنا 📸</h2>
+        <div class="gallery" role="list">
+          <!-- Replace src with your real photos -->
+          <img role="listitem" src="photo1.jpg" alt="ذكرى 1 — صورة لنا" onerror="this.src='https://via.placeholder.com/220x160?text=صورة'" />
+          <img role="listitem" src="photo2.jpg" alt="ذكرى 2 — صورة لنا" onerror="this.src='https://via.placeholder.com/220x160?text=صورة'" />
+          <img role="listitem" src="photo3.jpg" alt="ذكرى 3 — صورة لنا" onerror="this.src='https://via.placeholder.com/220x160?text=صورة'" />
+        </div>
+      </section>
+
+      <section aria-labelledby="music-title">
+        <h2 id="music-title">أغنيتنا 🎶</h2>
+        <p>الأغنية اللي كل ما نسمعها نفتكر بعض</p>
+        <div class="audio-wrap">
+          <audio controls aria-label="تشغيل الأغنية">
+            <source src="song.mp3" type="audio/mpeg" />
+            متصفحك لا يدعم تشغيل الصوت.
+          </audio>
+        </div>
+      </section>
+
+      <section aria-labelledby="promise-title">
+        <h2 id="promise-title">وعد ❤️</h2>
+        <p>أوعدك إن الذكريات الحلوة الجاية تكون أكتر، وإنك دايمًا تكوني أهم حد في حياتي.</p>
+      </section>
+
+      <footer>
+        معمول بكل الحب ❤️
+      </footer>
+    </main>
+  </div>
+
+  <!-- Accessible password modal (shown on page load) -->
+  <div class="overlay" id="passwordOverlay" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <div class="modal" id="passwordModal">
+      <h3 id="pwTitle">أهلًا يا روفيده ❤️</h3>
+      <p>اكتبي الباسورد عشان تفتحي الموقع</p>
+
+      <form id="pwForm" aria-describedby="pwHint">
+        <label class="sr-only" for="pwInput">الباسورد</label>
+        <input id="pwInput" type="password" autocomplete="current-password" inputmode="numeric" aria-required="true" />
+        <button id="pwSubmit" type="submit">دخول</button>
+      </form>
+
+      <p id="pwHint" style="margin-top:10px;color:#666;font-size:14px">لو نسيت، تقدر تجربي تاني أو تضغط إغلاق.</p>
+
+      <div style="margin-top:12px;">
+        <button id="pwClose" style="background:#ccc;color:#000;padding:8px 12px;border-radius:8px;border:0;cursor:pointer">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // Config: change the displayedName and password as needed
+      const displayedName = "روفيده";
+      const PASSWORD = "1/1";
+
+      const overlay = document.getElementById('passwordOverlay');
+      const form = document.getElementById('pwForm');
+      const input = document.getElementById('pwInput');
+      const closeBtn = document.getElementById('pwClose');
+
+      // focus first input for keyboard users
+      input.focus();
+
+      // Success handler: hide overlay
+      function unlock() {
+        overlay.style.display = 'none';
+        // move focus to main content
+        const main = document.querySelector('main');
+        main.setAttribute('tabindex','-1');
+        main.focus();
+      }
+
+      // Failure handler: show inline error and keep overlay open
+      function failAttempt(){
+        // show temporary message
+        const msg = document.createElement('div');
+        msg.setAttribute('role','alert');
+        msg.style.color = 'crimson';
+        msg.style.marginTop = '8px';
+        msg.textContent = 'الباسورد غلط ❌  جربي تاني يا ' + displayedName + ' 💔';
+        // avoid stacking messages
+        const existing = document.querySelector('#passwordModal > div[role="alert"]');
+        if(existing) existing.remove();
+        document.getElementById('passwordModal').appendChild(msg);
+        input.value = '';
+        input.focus();
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const val = input.value.trim();
+        if(val === PASSWORD){
+          unlock();
+        } else {
+          failAttempt();
+        }
+      });
+
+      closeBtn.addEventListener('click', function(){
+        // Optional: close overlay (if you want the page to be visible without password)
+        overlay.style.display = 'none';
+      });
+
+      // Accessibility: trap focus inside modal while open
+      document.addEventListener('keydown', function(e){
+        if(overlay.style.display === 'none') return;
+        if(e.key === 'Escape'){
+          // allow ESC to close overlay
+          overlay.style.display = 'none';
+        }
+        if(e.key === 'Tab'){
+          const focusable = Array.from(overlay.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+            .filter(el => !el.disabled);
+          if(!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if(e.shiftKey && document.activeElement === first){
+            e.preventDefault(); last.focus();
+          } else if(!e.shiftKey && document.activeElement === last){
+            e.preventDefault(); first.focus();
+          }
+        }
+      });
+
+      // small UX: prevent accidental autocomplete popup when using mobile num keypad
+      input.addEventListener('input', function(){
+        // optional: limit to small length
+        if(this.value.length > 20) this.value = this.value.slice(0,20);
+      });
+    })();
+  </script>
+</body>
+</html>
